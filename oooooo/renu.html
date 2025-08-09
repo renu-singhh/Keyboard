@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Raksha Bandhan Quiz</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  body {
+    font-family: 'Poppins', sans-serif;
+    text-align: center;
+    background: linear-gradient(135deg, #fff0f5, #ffe4ec);
+    padding: 40px 20px;
+    overflow-x: hidden;
+  }
+
+  h1 {
+    font-family: 'Great Vibes', cursive;
+    color: #b30059;
+    font-size: 48px;
+    margin-bottom: 18px;
+    text-shadow: 2px 2px #ffc1d6;
+  }
+
+  .card {
+    background: white;
+    max-width: 380px;
+    width: 100%;
+    margin: 0 auto 16px;
+    padding: 20px;
+    border-radius: 16px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+    border: 2px solid #ffb3c6;
+    animation: fadeIn 0.8s ease-in-out;
+  }
+
+  input {
+    width: 90%;
+    padding: 12px;
+    margin: 8px 0;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    font-size: 14px;
+    outline: none;
+    transition: all 0.3s ease;
+  }
+  input:focus {
+    border-color: #ff4d94;
+    box-shadow: 0 0 6px rgba(255, 77, 148, 0.5);
+  }
+
+  button {
+    padding: 12px 24px;
+    background: linear-gradient(135deg, #ff4d94, #e60073);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(230, 0, 115, 0.4);
+  }
+
+  .hint { font-size: 13px; color: #666; margin-top: 6px; }
+
+  /* overlay */
+  #giftOverlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    z-index: 1000;
+    padding: 6%;
+    box-sizing: border-box;
+  }
+
+  #giftBox {
+    max-width: 700px;
+    width: 100%;
+    margin: 0 auto;
+    background: white;
+    color: #b30059;
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+    text-align: left;
+    white-space: pre-wrap;
+    font-size: 16px;
+    line-height: 1.6;
+    border: 3px solid #ffb3c6;
+    position: relative;
+    animation: fadeInScale 0.5s ease-in-out;
+  }
+
+  #closeBtn {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    background: #ff4d94;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    font-size: 18px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+  }
+  #closeBtn:hover { background: #e60073; }
+
+  /* animations */
+  @keyframes fadeIn {
+    from {opacity: 0; transform: translateY(20px);}
+    to {opacity: 1; transform: translateY(0);}
+  }
+  @keyframes fadeInScale {
+    from {opacity: 0; transform: scale(0.8);}
+    to {opacity: 1; transform: scale(1);}
+  }
+
+  /* mobile adjustments */
+  @media (max-width: 480px) {
+    body { padding: 20px 10px; }
+    h1 { font-size: 36px; }
+    #giftBox { font-size: 14px; padding: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<h1>🎀 Raksha Bandhan Quiz 🎀</h1>
+
+<div class="card">
+  <p><strong>1.</strong> Renu's Nickname?</p>
+  <input id="q1">
+
+  <p><strong>2.</strong> Renu's Favourite Dessert?</p>
+  <input id="q2">
+
+  <p><strong>3.</strong> Renu's Favourite Person? (type Rashmi / Rohit / Suraj)</p>
+  <input id="q3">
+  <div class="hint">Are you ready to see your gift? 🎁</div>
+
+  <div style="margin-top:12px;">
+    <button onclick="onSubmit()">Submit</button>
+  </div>
+</div>
+
+<!-- overlay for message -->
+<div id="giftOverlay">
+  <div id="giftBox">
+    <button id="closeBtn" onclick="closeOverlay()">×</button>
+  </div>
+</div>
+
+<script>
+function onSubmit() {
+  const ans1 = document.getElementById('q1').value.trim().toLowerCase();
+  const ans2 = document.getElementById('q2').value.trim().toLowerCase();
+  const ans3 = document.getElementById('q3').value.trim().toLowerCase();
+
+  if (ans1 !== "tenaliram" || ans2 !== "brownie") {
+    alert("Oops! The first two answers are not correct yet.");
+    return;
+  }
+
+  const messages = {
+    "rohit": `Happy Raksha Bandhan, BHAI 💞
+
+Well, every day is equally special for me to express things... but today I want to say something.
+I cherish every second of these last 10 months — it’s been more than amazing. Those long talks, quick plans, and everything in between… it’s been the best!
+And let me tell you something — I’m turning into that girl… a little bossy 😎, with my own thoughts about life. Slowly becoming independent, able to judge what’s good or bad for me....
+The best thing is the vision you’ve given me — the way you taught me to see life is just amazing, so different from others. Sometimes got conflicts also, but okay bro no issues 😀
+And all of this… just because of you, man. 💞
+I know sometimes I do “ti ti tu tu” 😄, but whenever you say something, I do mean it.
+A lot of new things are happening... but one thing I never want to change is our bond. Just keep teasing me throughout my life. 😄
+And please… scold me if I ever do something wrong. Sometimes I become a bit static with my thoughts, but trust me — I always listen to you.`,
+
+    "rashmi": `Happy Raksha Bandhan didi 💞
+Well it's only bhai u always protect me from everything... My best friend, didiya, urff dodo ki mummy... you are the besttt!
+I always learn something from you 💞... now for me it's been 23 years but I never met a person like you.
+You are the perfect example of true beauty, pure soul 😍... always just be happy and keep shining 💖 🌟`,
+
+    "suraj": `Happy Raksha Bandhan bro 💞
+I always love being the youngest because you are the best eldest brother ever.
+Always supportive, motivating, loving... thank you for being my strongest pillar of life ✨`
+  };
+
+  if (messages[ans3]) {
+    document.getElementById('giftBox').innerHTML = `<button id="closeBtn" onclick="closeOverlay()">×</button><div>${messages[ans3]}</div>`;
+    document.getElementById('giftOverlay').style.display = 'block';
+  } else {
+    alert('Please type one of: Rashmi, Rohit or Suraj (case-insensitive) in question 3 to see the personalized message.');
+  }
+}
+
+function closeOverlay() {
+  document.getElementById('giftOverlay').style.display = 'none';
+}
+</script>
+
+</body>
+</html>
+
+
